@@ -1,0 +1,90 @@
+{
+  "_설명": "branch 이름의 앞부분(예: yoon/w1-home의 yoon)으로 담당을 알아냅니다. 담당은 아래 파일만 고칠 수 있습니다. kdg(팀 조장)는 모든 파일을 고칠 수 있습니다.",
+  "people": {
+    "yoon": {
+      "name": "윤장현",
+      "side": "frontend",
+      "files": [
+        "frontend/src/pages/AssignmentCreatePage.jsx",
+        "frontend/src/pages/AssignmentDetailPage.jsx",
+        "frontend/src/pages/HomePage.jsx",
+        "frontend/src/pages/TeamMembersPage.jsx",
+        "frontend/src/components/AssignmentList.jsx",
+        "frontend/src/components/TeamSummaryList.jsx",
+        "frontend/src/components/InviteLinkPanel.jsx",
+        "frontend/src/components/LeaderHistoryPanel.jsx",
+        "frontend/src/components/MemberDetail.jsx",
+        "frontend/src/components/RoleAssignForm.jsx",
+        "frontend/src/components/RoleHistoryPanel.jsx",
+        "frontend/src/components/TeamMemberList.jsx",
+        "frontend/src/pages/RecordsPage.jsx",
+        "frontend/src/components/RecordList.jsx",
+        "frontend/src/components/RecordRow.jsx",
+        "frontend/src/pages/PrivacyNoticePage.jsx",
+        "frontend/src/pages/RequirePrivacyConsent.jsx"
+      ]
+    },
+    "hyomin": {
+      "name": "김효민",
+      "side": "frontend",
+      "files": [
+        "frontend/src/pages/JoinPage.jsx",
+        "frontend/src/pages/TeamPage.jsx",
+        "frontend/src/pages/DeliverablesPage.jsx",
+        "frontend/src/components/DeliverableDetail.jsx",
+        "frontend/src/components/DeliverableList.jsx",
+        "frontend/src/components/DeliverableTimeList.jsx",
+        "frontend/src/components/DeliverableUploadForm.jsx",
+        "frontend/src/components/RecentDeliverableList.jsx",
+        "frontend/src/components/TeamTodoList.jsx",
+        "frontend/src/pages/ContributionsPage.jsx",
+        "frontend/src/components/ContributionList.jsx",
+        "frontend/src/components/ContributionCreateForm.jsx",
+        "frontend/src/components/ContributionDetail.jsx",
+        "frontend/src/components/ContributionReportForm.jsx",
+        "frontend/src/components/ConfirmationPanel.jsx"
+      ]
+    },
+    "yangwenya": {
+      "name": "양원야",
+      "side": "frontend",
+      "files": [
+        "frontend/src/pages/EvaluationPage.jsx",
+        "frontend/src/components/EvaluationNotice.jsx",
+        "frontend/src/components/EvaluationReview.jsx",
+        "frontend/src/components/EvaluationTargetForm.jsx",
+        "frontend/src/components/EvaluationTargets.jsx",
+        "frontend/src/components/EvidenceConfirmationList.jsx",
+        "frontend/src/components/EvidencePanel.jsx",
+        "frontend/src/components/EvidenceSidePanel.jsx",
+        "frontend/src/pages/EvaluationResultsPage.jsx",
+        "frontend/src/components/EvaluationSubmissionList.jsx",
+        "frontend/src/components/EvaluationResultList.jsx"
+      ]
+    },
+    "jongmin": {
+      "name": "이종민",
+      "side": "backend",
+      "patterns": [
+        "^(Assignment|Contribution|Confirmation)[A-Za-z]*\\.java$",
+        "^TeamSummaryResponse\\.java$"
+      ]
+    },
+    "hojinjang": {
+      "name": "장호진",
+      "side": "backend",
+      "patterns": [
+        "^(Team|Role|Leader|InviteCode|Evidence|Record)[A-Za-z]*\\.java$"
+      ],
+      "except": [
+        "TeamAccessChecker.java",
+        "TeamSummaryResponse.java",
+        "TeamEvaluations.java"
+      ]
+    },
+    "kdg": {
+      "name": "김동건",
+      "side": "all"
+    }
+  }
+}

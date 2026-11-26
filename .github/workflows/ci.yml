@@ -1,0 +1,65 @@
+# PR을 열거나 main에 push 하면 GitHub 서버에서 규약 검사, 빌드, 테스트, lint를 돌립니다. 비밀값은 쓰지 않습니다.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# 코드를 읽기만 합니다.
+permissions:
+  contents: read
+
+jobs:
+  # 규약 검사입니다. 규칙은 docs/conventions.md, 검사 코드는 harness/check.mjs 입니다.
+  conventions:
+    runs-on: ubuntu-latest
+    steps:
+      # fetch-depth: 0 은 기록 전체를 받습니다. main과 비교해서 바뀐 파일을 찾는 데 필요합니다.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: frontend/.nvmrc
+      # PR이면 branch 이름과 "내 파일만 고쳤는지"까지 검사합니다.
+      - name: Check conventions (pull request)
+        if: github.event_name == 'pull_request'
+        run: node harness/check.mjs --base "origin/${{ github.base_ref }}" --branch "${{ github.head_ref }}"
+      # main에 합쳐진 뒤에는 코드 규칙만 다시 검사합니다.
+      - name: Check conventions (push)
+        if: github.event_name == 'push'
+        run: node harness/check.mjs --no-owner
+
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      # 테스트가 실제 PostgreSQL과 MinIO에 접속합니다. 내 컴퓨터와 같은 파일로 켭니다. --wait는 healthcheck가 통과할 때까지 기다립니다.
+      - name: Start PostgreSQL and MinIO
+        working-directory: infra
+        run: docker compose up -d --wait
+      - name: Build and test
+        working-directory: backend
+        run: ./gradlew build --no-daemon
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm run lint

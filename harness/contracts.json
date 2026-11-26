@@ -1,0 +1,268 @@
+{
+  "AssignmentList": [
+    "assignments",
+    "isProfessor"
+  ],
+  "AssignmentRail": [
+    "assignments",
+    "currentAssignmentId",
+    "isProfessor"
+  ],
+  "ConfirmBox": [
+    "title",
+    "body",
+    "okLabel",
+    "okClass",
+    "onOk",
+    "onCancel",
+    "busy"
+  ],
+  "ConfirmationPanel": [
+    "confirmations",
+    "currentMemberId",
+    "canConfirm",
+    "canCancel",
+    "note",
+    "onConfirm",
+    "onCancel",
+    "busy"
+  ],
+  "ContributionCreateForm": [
+    "title",
+    "assigneeId",
+    "members",
+    "onTitleChange",
+    "onAssigneeChange",
+    "onSubmit",
+    "creating"
+  ],
+  "ContributionDetail": [
+    "contribution",
+    "currentMemberId",
+    "isMember",
+    "isRecording",
+    "isRecordingLeader",
+    "memo",
+    "onMemoChange",
+    "onReport",
+    "onCancel",
+    "busy",
+    "confirmations",
+    "onConfirm",
+    "onCancelConfirmation",
+    "confirmationBusy"
+  ],
+  "ContributionList": [
+    "contributions",
+    "emptyTitle",
+    "selectedId",
+    "onSelect"
+  ],
+  "ContributionReportForm": [
+    "memo",
+    "onMemoChange",
+    "onSubmit",
+    "reporting"
+  ],
+  "DeliverableDetail": [
+    "deliverable",
+    "deliverables",
+    "currentMemberId",
+    "isMember",
+    "isRecording",
+    "onDownload",
+    "downloading",
+    "onDelete",
+    "confirmations",
+    "onConfirm",
+    "onCancelConfirmation",
+    "confirmationBusy"
+  ],
+  "DeliverableList": [
+    "deliverables",
+    "members",
+    "uploadRoleName",
+    "selectedId",
+    "onSelect",
+    "onUpload"
+  ],
+  "DeliverableTimeList": [
+    "deliverables",
+    "selectedId",
+    "onSelect"
+  ],
+  "DeliverableUploadForm": [
+    "roleName",
+    "selectedFile",
+    "onFileChange",
+    "onUpload",
+    "uploading"
+  ],
+  "DetailPanel": [
+    "title",
+    "onClose",
+    "children"
+  ],
+  "EvaluationNotice": [],
+  "EvaluationResultList": [
+    "evaluations"
+  ],
+  "EvaluationReview": [
+    "targets",
+    "inputs"
+  ],
+  "EvaluationSubmissionList": [
+    "submissions"
+  ],
+  "EvaluationTargetForm": [
+    "input",
+    "onScoreChange",
+    "onCommentChange"
+  ],
+  "EvaluationTargets": [
+    "targets",
+    "inputs",
+    "selectedId",
+    "onSelect"
+  ],
+  "EvidenceConfirmationList": [
+    "title",
+    "emptyText",
+    "confirmations",
+    "whoOf",
+    "onSelectDeliverable",
+    "onSelectContribution"
+  ],
+  "EvidencePanel": [
+    "evidence",
+    "teamDeliverables",
+    "onSelectDeliverable",
+    "onSelectContribution"
+  ],
+  "EvidenceSidePanel": [
+    "targetName",
+    "evidence",
+    "evidenceError",
+    "teamDeliverables",
+    "selectedRecord",
+    "recordConfirmations",
+    "currentMemberId",
+    "isMember",
+    "onClose",
+    "onSelectRecord",
+    "onBack",
+    "onDownload",
+    "downloading"
+  ],
+  "GoogleLoginButton": [
+    "onCredential",
+    "onError"
+  ],
+  "Icon": [
+    "name"
+  ],
+  "InviteLinkPanel": [
+    "inviteCode",
+    "onIssue",
+    "issuing",
+    "onCopy",
+    "copyMessage"
+  ],
+  "LeaderHistoryPanel": [
+    "histories"
+  ],
+  "LoginBrand": [],
+  "LogoMark": [],
+  "MeBox": [
+    "me",
+    "hasUnread",
+    "theme",
+    "onToggleTheme",
+    "onLogout"
+  ],
+  "MemberDetail": [
+    "member",
+    "histories",
+    "canAssignRole",
+    "canChangeLeader",
+    "roleNameInput",
+    "onRoleNameChange",
+    "onSaveRole",
+    "onChangeLeader",
+    "busy"
+  ],
+  "NotificationList": [
+    "notifications",
+    "onOpen"
+  ],
+  "PageError": [
+    "message"
+  ],
+  "PageLoading": [],
+  "ProgressLane": [
+    "teamId",
+    "roleName",
+    "people",
+    "deliverables",
+    "startDate",
+    "endDate"
+  ],
+  "ProgressTimeline": [
+    "team",
+    "members",
+    "deliverables"
+  ],
+  "RecentDeliverableList": [
+    "teamId",
+    "deliverables"
+  ],
+  "RecordList": [
+    "teamId",
+    "records",
+    "emptyText"
+  ],
+  "RecordRow": [
+    "teamId",
+    "record"
+  ],
+  "RequireLogin": [],
+  "RoleAssignForm": [
+    "label",
+    "value",
+    "onChange",
+    "onSubmit",
+    "disabled"
+  ],
+  "RoleHistoryPanel": [
+    "histories"
+  ],
+  "SideHead": [
+    "assignment"
+  ],
+  "SideNav": [
+    "assignment",
+    "team",
+    "isProfessor"
+  ],
+  "TeamMemberList": [
+    "members",
+    "selectedId",
+    "onSelect",
+    "canAssignRole",
+    "canChangeLeader"
+  ],
+  "TeamSummaryList": [
+    "teams"
+  ],
+  "TeamTodoList": [
+    "todos"
+  ],
+  "ThemeToggle": [
+    "theme",
+    "onToggle"
+  ],
+  "TopBar": [
+    "crumbs",
+    "children"
+  ]
+}
