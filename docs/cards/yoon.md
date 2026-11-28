@@ -101,6 +101,8 @@ AssignmentDetailPage(데이터를 불러옴, 평가 시작) ──props──▶
 
 **이미 있는 재료**: `Link`(`react-router`)
 
+**지키는 규칙**: `useState`와 API 호출을 쓰지 않습니다(F1). props 이름은 위 표 그대로입니다(F4).
+
 **내보내는 것 (그리는 모양)**
 
 - 조가 0개이면: `section.card.empty` 안에 굵은 글 "볼 수 있는 조가 없습니다"
@@ -157,8 +159,12 @@ AssignmentDetailPage(데이터를 불러옴, 평가 시작) ──props──▶
 - `TopBar`의 `crumbs`: `[과제 제목, '조 현황']`
 - `actionError`가 있으면 `TopBar` 바로 아래에 `div.errband`(`role="alert"`)
 - `main.content` 안 차례
-  1. `confirming`이면 `ConfirmBox`: 제목 "평가를 시작할까요?", 확인 글 "평가 시작", `okClass="primary"`, `busy`는 `starting`. 본문 문장은 데모 원본과 같게 씁니다.
-  2. `div.page-head`: 왼쪽에 `h1` "조 현황"과 `p` "{과제 제목} · {시작일} ~ {종료일}", 오른쪽에 "평가 시작" 버튼(`button.btn`)
+  1. `confirming`이면 `ConfirmBox`. 넘길 props는 아래와 같습니다.
+     - `title`: "평가를 시작할까요?"
+     - `body`: "조원이 동료평가를 입력할 수 있게 됩니다. 초대, 역할 지정·변경, 조장 교체, 산출물 올리기·삭제, 기여 항목 등록·보고·취소, 완료확인은 더 할 수 없고, 기록 단계로 되돌릴 수 없습니다."
+     - `okLabel`: "평가 시작", `okClass`: `"primary"`, `busy`: `starting`
+     - `onOk`: 평가 시작 함수, `onCancel`: `confirming`을 `false`로 바꾸는 함수
+  2. `div.page-head`: 왼쪽 `div` 안에 `h1` "조 현황"과 `p` "{과제 제목} · {시작일} ~ {종료일}", 오른쪽에 "평가 시작" 버튼(`button.btn`)
   3. `<TeamSummaryList teams={assignment.teams} />`
 
 **정답 확인**

@@ -19,6 +19,8 @@ Postman ──▶ Controller ──▶ Service ──▶ Repository ──▶ DB
 
 branch 예: `hojinjang/w1-team`. API 2개: `GET /teams/{teamId}`, `GET /teams/{teamId}/members`
 
+**PR 하나에 API 2개를 담습니다.** 규약 C4는 "PR 하나에 API 하나"입니다. 그런데 이 두 API는 같은 파일(`TeamService`, `TeamController`)을 고칩니다. branch를 둘로 나누면 같은 파일을 두 branch가 고쳐서 conflict가 납니다. 그래서 장호진의 1주차와 2주차는 주마다 PR 하나에 담습니다. 팀 조장이 정한 예외입니다.
+
 ### 약속 (`docs/api-draft.md`의 "GET /teams/{teamId}", "GET /teams/{teamId}/members")
 
 - 그 조의 조원과 그 과제를 만든 교수만 부를 수 있습니다.
@@ -49,7 +51,7 @@ branch 예: `hojinjang/w1-team`. API 2개: `GET /teams/{teamId}`, `GET /teams/{t
 
 `TeamResponse`에는 조의 값과 과제의 값이 함께 있습니다. 과제의 값은 `team.getAssignment()`에서 꺼내서 펼쳐 담습니다.
 
-`TeamMemberResponse`의 `id`는 조 참여 기록 번호이고 `memberId`는 회원 번호입니다. 둘을 섞지 않습니다. 화면은 역할 지정 주소에 `id`를 쓰고, 나를 찾을 때 `memberId`를 씁니다.
+`TeamMemberResponse`의 `id`는 조 참여 번호이고 `memberId`는 회원 번호입니다. 둘을 섞지 않습니다. 화면은 역할 지정 주소에 `id`를 쓰고, 나를 찾을 때 `memberId`를 씁니다.
 
 ### 이미 있는 재료
 
@@ -57,7 +59,7 @@ branch 예: `hojinjang/w1-team`. API 2개: `GET /teams/{teamId}`, `GET /teams/{t
 
 | 부품 | 쓸 메서드 | 하는 일 |
 |---|---|---|
-| `TeamRepository` | `findById(Long id)` | `Optional<Team>`. 없으면 `.orElseThrow(() -> new NotFoundException("..."))` |
+| `TeamRepository` | `findById(Long id)` | `Optional<Team>`. 없으면 `.orElseThrow(() -> new NotFoundException("..."))`. 이 메서드는 `TeamRepository.java`에 적혀 있지 않습니다. 상속한 `JpaRepository`에 들어 있습니다. |
 | `TeamMemberRepository` | `findByTeamIdOrderByIdAsc(Long teamId)` | 그 조의 조 참여 기록 목록(합류한 순서) |
 | `TeamAccessChecker` | `checkTeamAccess(Team team, Long memberId)` | 그 조의 조원도, 그 과제를 만든 교수도 아니면 403을 던집니다. |
 
@@ -109,7 +111,7 @@ branch 예: `hojinjang/w1-team`. API 2개: `GET /teams/{teamId}`, `GET /teams/{t
 
 ## 2주차 — 초대 코드와 합류 미리보기
 
-branch 예: `hojinjang/w2-invite`. API 3개
+branch 예: `hojinjang/w2-invite`. API 3개를 PR 하나에 담습니다(1주차 처음의 예외와 같은 이유).
 
 | API | 누가 | 하는 일 |
 |---|---|---|
@@ -123,7 +125,9 @@ branch 예: `hojinjang/w2-invite`. API 3개
 
 | 상태 | 언제 | 누가 처리하나 |
 |---|---|---|
+| 400 | `teamId`가 숫자가 아닐 때 | `exception`이 이미 처리합니다. |
 | 400 | 발급만: 평가 단계일 때 | `AssignmentPhaseChecker.checkRecording`이 던집니다. |
+| 401 | token이 없을 때 | `security`가 이미 처리합니다. |
 | 403 | 그 조의 조장이 아닐 때(교수 포함) | `TeamAccessChecker.checkLeader`가 던집니다. |
 | 404 | 없는 조일 때 | 내가 `NotFoundException`을 던집니다. |
 
@@ -134,7 +138,7 @@ branch 예: `hojinjang/w2-invite`. API 3개
 | 1 | 초대 코드로 조를 찾습니다. | 404 "초대 코드가 올바르지 않습니다" |
 | 2 | 학생인지 봅니다. | 403 "학생만 조에 합류할 수 있습니다" |
 | 3 | 같은 과제의 조 참여 기록이 있는지 봅니다. 같은 조이면 통과(검사 4를 건너뜀), 다른 조이면 실패 | 409 "이미 이 과제의 다른 조에 있습니다" |
-| 4 | 기록 단계인지 봅니다. | 400 |
+| 4 | 기록 단계인지 봅니다. | 400 "평가 단계에서는 조 운영과 과정 기록을 바꿀 수 없습니다" |
 
 검사 2~4는 나중에 합류에서도 쓰므로 `private` 메서드 하나로 묶습니다. 예: `private boolean checkJoinable(Team team, Long memberId)`. 이미 그 조원이면 `true`, 새로 합류할 수 있으면 `false`를 돌려주고, 안 되면 예외를 던집니다.
 
@@ -161,7 +165,7 @@ branch 예: `hojinjang/w2-invite`. API 3개
 
 ### 이미 있는 재료
 
-**생성자에 더할 부품**: `MemberService`, `AssignmentPhaseChecker`
+**생성자로 받는 부품**: 1주차의 세 부품에 `MemberService`, `AssignmentPhaseChecker`를 더합니다.
 
 | 부품 | 쓸 메서드 | 하는 일 |
 |---|---|---|
@@ -170,9 +174,18 @@ branch 예: `hojinjang/w2-invite`. API 3개
 | `TeamRepository` | `findByInviteCode(String inviteCode)` | `Optional<Team>`. 무효가 된 코드는 찾지 못합니다. |
 | `TeamMemberRepository` | `findByTeamAssignmentIdAndMemberId(Long assignmentId, Long memberId)` | 그 과제에서 그 회원의 조 참여 기록(`Optional`) |
 | `TeamMemberRepository` | `findByTeamIdAndLeaderTrue(Long teamId)` | 그 조의 조장 기록(`Optional`) |
-| `MemberService` | `findById(Long id)` | `Member`. `getMemberType()`이 `MemberType.STUDENT`인지 봅니다. |
-| `Team` | `changeInviteCode(String inviteCode)` | 조의 초대 코드를 바꿉니다. |
-| `UUID` | `UUID.randomUUID().toString()` | 짐작할 수 없는 무작위 글자. `java.util.UUID`에 있습니다. |
+| `MemberService` | `findById(Long id)` | `Member`. 없으면 404를 던집니다. |
+
+**그 밖에 쓰는 것**
+
+| 무엇 | 하는 일 |
+|---|---|
+| `Team.getInviteCode()` | 조의 지금 초대 코드. 발급한 적이 없으면 `null`. `InviteCodeResponse.from`에서 씁니다. |
+| `Team.getAssignment()` | 조가 속한 과제. 단계 검사와 "같은 과제" 검사에 씁니다. |
+| `TeamMember.getTeam()` | 조 참여 기록의 조. "같은 조인지"는 `getTeam().getId()`를 비교합니다. |
+| `Member.getMemberType()` | `MemberType.STUDENT`인지 봅니다. |
+| `Team.changeInviteCode(String inviteCode)` | 조의 초대 코드를 바꿉니다. |
+| `UUID.randomUUID().toString()` | 짐작할 수 없는 무작위 글자. `java.util.UUID`에 있습니다. |
 
 예외는 `exception` 폴더의 `NotFoundException`, `ForbiddenException`, `DuplicateException`을 씁니다(B4).
 
@@ -205,5 +218,6 @@ branch 예: `hojinjang/w2-invite`. API 3개
 | student06 (2조) | `GET /teams/join/{새 UUID}` | 409 |
 | professor | `GET /teams/join/{새 UUID}` | 403 |
 | student01 (평가 단계 1조의 조장) | `POST /teams/3/invite-code` | 400 |
+| student04 (최서윤) | `GET /teams/join/demo-evaluation-1` | 400. 평가 단계 과제라서 새로 합류할 수 없음 |
 
 발급하면 DB의 시작 데이터가 바뀝니다. 처음 상태로 되돌리는 방법은 `backend/README.md`의 "개발 데이터베이스를 처음부터 다시 만들기"에 있습니다.

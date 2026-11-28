@@ -21,7 +21,8 @@ branch 예: `jongmin/w1-list`. API 1개: `GET /assignments`
 
 ### 약속 (`docs/api-draft.md`의 "GET /assignments")
 
-- 교수는 자기가 만든 과제를, 학생은 조원으로 참여한 과제를 받습니다. 둘 다 최신순입니다.
+- 교수는 자기가 만든 과제를 만든 순서의 최신순으로 받습니다.
+- 학생은 조원으로 참여한 과제를 조에 참여한 순서의 최신순으로 받습니다.
 - 볼 과제가 없으면 빈 배열 `[]`입니다.
 - token이 없으면 401입니다. 이 401은 `security`가 이미 처리합니다. 내가 만들 것은 없습니다.
 
@@ -49,7 +50,7 @@ branch 예: `jongmin/w1-list`. API 1개: `GET /assignments`
 |---|---|---|
 | `MemberService` | `findById(Long id)` | `Member`. 없으면 404를 던집니다. |
 | `AssignmentRepository` | `findByProfessorIdOrderByIdDesc(Long professorId)` | 그 교수가 만든 과제 목록(최신순) |
-| `TeamMemberRepository` | `findByMemberIdOrderByIdDesc(Long memberId)` | 그 회원의 조 참여 기록 목록(최신순) |
+| `TeamMemberRepository` | `findByMemberIdOrderByIdDesc(Long memberId)` | 그 회원의 조 참여 기록 목록. 조 참여 번호가 큰 것(나중에 참여한 것)부터 |
 
 **Entity에서 꺼낼 값** (`entity` 폴더. `@Getter`가 붙어 있어서 `getXxx()`로 꺼냅니다.)
 
@@ -118,7 +119,7 @@ branch 예: `jongmin/w2-detail`. API 1개: `GET /assignments/{assignmentId}`
 | `AssignmentDetailResponse.java` | `dto` | `record AssignmentDetailResponse(Long id, String title, LocalDate startDate, LocalDate endDate, AssignmentPhase phase, LocalDateTime evaluationStartedAt, String professorName, List<TeamSummaryResponse> teams)`와 `static AssignmentDetailResponse from(Assignment assignment, List<TeamMember> leaders)` |
 | `AssignmentService.java` | `service` | 메서드 2개 더하기: `public Assignment findById(Long assignmentId, Long memberId)`, `public List<TeamMember> findVisibleTeamLeaders(Assignment assignment, Long memberId)` |
 | `AssignmentController.java` | `controller` | `@GetMapping("/{assignmentId}") public AssignmentDetailResponse findById(...)` |
-| `AssignmentPhaseChecker.java` | `service` | 코드는 이미 있습니다. 읽고 메서드마다 내 말로 주석을 답니다. |
+| `AssignmentPhaseChecker.java` | `service` | 코드는 이미 있습니다. 이미 있는 주석은 지우고, 클래스와 메서드마다 내 말로 다시 씁니다. 코드는 바꾸지 않습니다. |
 
 왜 조 목록을 "조장 기록"(`TeamMember`)으로 받나요? 조마다 조장이 한 명이라서 조장 기록 하나가 조 하나입니다. 조장 기록에서 조 이름(`getTeam().getName()`)과 조장 이름(`getMember().getName()`)을 함께 꺼낼 수 있습니다.
 
@@ -128,7 +129,7 @@ branch 예: `jongmin/w2-detail`. API 1개: `GET /assignments/{assignmentId}`
 
 | 부품 | 쓸 메서드 | 하는 일 |
 |---|---|---|
-| `AssignmentRepository` | `findById(Long id)` | `Optional<Assignment>`. 없으면 `.orElseThrow(() -> new NotFoundException("..."))` |
+| `AssignmentRepository` | `findById(Long id)` | `Optional<Assignment>`. 없으면 `.orElseThrow(() -> new NotFoundException("..."))`. 이 메서드는 `AssignmentRepository.java`에 적혀 있지 않습니다. 상속한 `JpaRepository`에 들어 있습니다. |
 | `TeamAccessChecker` | `checkAssignmentAccess(Assignment, Long memberId)` | 만든 교수도 조원도 아니면 403을 던집니다. |
 | `TeamAccessChecker` | `isProfessorOf(Assignment, Long memberId)` | 이 과제를 만든 교수이면 `true` |
 | `TeamAccessChecker` | `checkAssignmentMember(Assignment, Long memberId)` | 이 과제의 조원이면 그 조 참여 기록(`TeamMember`)을 돌려줍니다. |
@@ -175,5 +176,5 @@ branch 예: `jongmin/w2-detail`. API 1개: `GET /assignments/{assignmentId}`
 ### AssignmentPhaseChecker 읽기
 
 - 메서드 3개(`checkRecording`, `checkEvaluation`, `checkEvidenceOpen`)가 무엇을 확인하고 언제 400을 던지는지 내 말로 적습니다.
-- 누가 이 메서드를 부르는지도 찾아봅니다. 예: 같은 2주차에 장호진이 만드는 초대 코드 발급(`checkRecording`)
-- 권한 확인(`TeamAccessChecker`)을 먼저 하고 단계 확인을 나중에 하는 이유를 `docs/api-draft.md`의 "검사 순서는 권한 → 단계임"에서 찾아 적습니다.
+- 누가 이 메서드를 부르는지 `main`에서 찾아봅니다. 예: 팀 조장이 1주차에 데모에서 옮기는 산출물 Service. 장호진이 2주차에 만드는 초대 코드 발급도 `checkRecording`을 부릅니다. 아직 `main`에 없으면 데모(`footprint-demo`)에서 찾습니다.
+- `docs/api-draft.md`에서 "검사 순서는 권한 → 단계임" 줄을 찾습니다. 그 문서에는 규칙만 있고 이유는 없습니다. 왜 권한을 먼저 확인하는 것이 좋은지 내 말로 적습니다.

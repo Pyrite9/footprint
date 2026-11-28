@@ -22,14 +22,26 @@
 
 "이미 있는 재료"는 새로 만들지 않습니다. 이미 저장소에 있으니 `import` 해서 씁니다.
 
-## 상속(extends)은 쓰지 않습니다
+괄호 안의 번호(F1, B2 등)는 [개발 규약](../conventions.md)의 규칙 번호입니다.
 
-이 저장소의 화면과 서버는 부모 클래스를 상속하지 않습니다. 값을 받는 길은 두 가지뿐입니다.
+## 상속(extends)은 거의 쓰지 않습니다
 
-- 화면: 부모 화면(page)이 컴포넌트에 **props**로 넘깁니다. 예: `<AssignmentList assignments={assignments} />`
-- 서버: Spring이 **생성자**로 부품을 넣어 줍니다. 예: `public AssignmentService(AssignmentRepository assignmentRepository)`
+조원이 만드는 컴포넌트와 클래스는 부모 클래스를 상속하지 않습니다. "이 값은 어디서 오나요?"의 답은 항상 카드의 "받는 것" 칸에 있습니다.
 
-그래서 "이 값은 어디서 오나요?"의 답은 항상 카드의 "받는 것" 칸에 있습니다.
+- 화면의 컴포넌트는 부모 화면(page)이 넘기는 **props**로 값을 받습니다. 예: `<AssignmentList assignments={assignments} />`
+- 화면(page)은 주소의 값(`useParams`)과 API 응답으로 값을 받습니다.
+- 서버의 Service와 Controller는 Spring이 **생성자**로 넣어 주는 부품을 씁니다. 예: `public AssignmentService(AssignmentRepository assignmentRepository)`
+- 서버의 Controller 메서드는 주소의 값(`@PathVariable`)과 로그인한 회원 번호(`@AuthenticationPrincipal`)를 매개변수로 받습니다.
+
+상속이 하나 있습니다. `repository` 폴더의 Repository는 이미 `JpaRepository`를 상속합니다. 그래서 `findById`, `save` 같은 메서드는 파일에 적혀 있지 않아도 들어 있습니다. 조원은 Repository를 고치지 않고 부르기만 합니다.
+
+## 같은 말로 부르는 것
+
+| 말 | 뜻 |
+|---|---|
+| 회원 번호 | 회원(`Member`)의 `id`. API 응답에서는 `memberId`입니다. |
+| 조 참여 기록 | 한 회원이 한 조에 들어간 기록(`TeamMember`). 역할과 조장 여부를 갖습니다. |
+| 조 참여 번호 | 조 참여 기록의 `id`. 조원 목록 응답의 `id`입니다. 회원 번호와 다릅니다. |
 
 ## 카드 목록
 
@@ -51,7 +63,9 @@
 | 1번 "발자국 데모 과제" | 기록 단계 | 2번 "2조" | 강지우(student06), 조은우(student07), 윤하은(student08), 장시우(student09), 임지아(student10) | `demo-team-2` |
 | 2번 "발자국 평가 단계 과제" | 평가 단계 | 3번 "1조" | 김민준(student01), 이서연(student02), 박도윤(student03) | `demo-evaluation-1` |
 
-- 교수 계정은 `professor@example.com`(이교수)입니다. 두 과제를 모두 만든 교수입니다.
+- 학생 계정의 이메일은 `student01@example.com`부터 `student10@example.com`까지입니다. 카드의 `student01`은 이 이메일을 줄여 쓴 것입니다.
+- 교수 계정은 `professor@example.com`(이교수)입니다. 카드에서는 `professor`로 줄여 씁니다. 두 과제를 모두 만든 교수입니다.
+- 가짜 API의 token은 `mock-token-<회원 번호>`입니다. 회원 번호는 교수가 1, student01이 2, student10이 11입니다.
 - 임지아(student10)는 개인정보 고지에 아직 동의하지 않았습니다. 로그인하면 고지 화면이 먼저 나옵니다.
 - 가짜 API에서 데이터를 바꾸는 버튼을 누르면 `frontend/db.json`이 바뀝니다. 확인이 끝나면 `git restore frontend/db.json`으로 되돌립니다.
 

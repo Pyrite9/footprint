@@ -46,6 +46,9 @@ branch 예: `hyomin/w1-join`. 만들 파일 1개입니다. 컴포넌트 없이 �
 **순서**
 
 1. `useEffect`에서 `getJoinPreview(inviteCode)`를 부릅니다. 의존 배열은 `[inviteCode]`입니다.
+   - 성공: `preview`에 넣고, `error`와 `joinError`를 `null`로 지웁니다.
+   - 실패: `preview`를 `null`로 두고 `error`에 메시지를 넣습니다.
+   - 데모에는 주소가 빠르게 바뀔 때 늦게 온 옛 응답을 버리는 `ignore` 처리가 더 있습니다. 1주차에는 넣지 않아도 됩니다.
 2. 합류 버튼을 누르면 `joinTeam(inviteCode)`를 부릅니다.
    - 성공: 응답의 `id`로 `/teams/{id}`에 갑니다.
    - 실패: `joinError`에 메시지를 넣고 `joining`을 `false`로 돌립니다.
@@ -56,9 +59,11 @@ branch 예: `hyomin/w1-join`. 만들 파일 1개입니다. 컴포넌트 없이 �
 
 | 경우 | 상자 안 |
 |---|---|
-| 불러오는 중 | `p.sub` "초대 링크를 확인하는 중입니다." |
-| 미리보기 실패 | `h1` "이 링크로 합류할 수 없습니다", `p.err`에 서버 메시지, `div.row` 안에 `Link.btn` "내 과제로 가기"(주소 `/`) |
-| 미리보기 성공 | `h1` "이 조에 합류할까요?", `p.sub` "합류하면 이 과제에서 다른 조로 옮길 수 없습니다.", `dl.props` 안에 과제·조·조장(`dt`와 `dd` 짝 3개), `joinError`가 있으면 `p.err`, `div.row` 안에 `button.btn.primary` "합류"와 `Link.btn` "취소"(주소 `/`) |
+| 불러오는 중 | 상자에 `aria-busy="true"`. 안에 `p.sub` "초대 링크를 확인하는 중입니다." |
+| 미리보기 실패 | 상자에 `role="alert"`. 안에 `h1` "이 링크로 합류할 수 없습니다", `p.err`에 서버 메시지, `div.row` 안에 `Link.btn` "내 과제로 가기"(주소 `/`) |
+| 미리보기 성공 | `div` 안에 `h1` "이 조에 합류할까요?"와 `p.sub` "합류하면 이 과제에서 다른 조로 옮길 수 없습니다.". 그 아래 `dl.props` 안에 과제·조·조장(`dt`와 `dd` 짝 3개). `joinError`가 있으면 `p.err`(`role="alert"`). 마지막 `div.row` 안에 `button.btn.primary` "합류"와 `Link.btn` "취소"(주소 `/`) |
+
+`aria-busy`와 `role="alert"`는 화면 읽기 프로그램에 "불러오는 중", "오류"를 알려 줍니다. 모양은 바뀌지 않습니다.
 
 **정답 확인**
 
@@ -68,6 +73,7 @@ branch 예: `hyomin/w1-join`. 만들 파일 1개입니다. 컴포넌트 없이 �
 | student06 (강지우) | `/join/demo-team-1` | "이 링크로 합류할 수 없습니다"와 "이미 이 과제의 다른 조에 있습니다" |
 | professor | `/join/demo-team-1` | "이 링크로 합류할 수 없습니다"와 "학생만 조에 합류할 수 있습니다" |
 | student01 | `/join/abc` | "이 링크로 합류할 수 없습니다"와 "초대 코드가 올바르지 않습니다" |
+| student04 (최서윤) | `/join/demo-evaluation-1` | "이 링크로 합류할 수 없습니다"와 "평가 단계에서는 조 운영과 과정 기록을 바꿀 수 없습니다" |
 
 시작 데이터의 학생은 모두 1번 과제의 조에 이미 있습니다. 그래서 "새로 합류해서 조원이 늘어나는" 경우는 시작 데이터로 볼 수 없습니다.
 
@@ -96,6 +102,8 @@ TeamPage(데이터 5가지를 불러옴, 할 일 목록을 만듦) ──props�
 
 `Link`에 `state={{ selectedId: todo.selectedId }}`를 주면 옮겨 간 화면이 `useLocation()`으로 그 값을 꺼낼 수 있습니다.
 
+**지키는 규칙**: `useState`와 API 호출을 쓰지 않습니다(F1). props 이름은 위 표 그대로입니다(F4).
+
 **내보내는 것 (그리는 모양)**
 
 - 바깥: `section.card.pad`, 맨 위 `h2.title` "내가 할 수 있는 일"
@@ -121,6 +129,8 @@ TeamPage(데이터 5가지를 불러옴, 할 일 목록을 만듦) ──props�
 | `Link` | `react-router` | 산출물 화면으로 가기 |
 
 **처리**: 최근 5개만 보여 줍니다. `id`가 클수록 나중에 올린 것입니다. 정렬할 때는 배열을 복사한 뒤 정렬합니다. 원래 배열(props)을 바꾸지 않습니다.
+
+**지키는 규칙**: `useState`와 API 호출을 쓰지 않습니다(F1). props 이름은 위 표 그대로입니다(F4).
 
 **내보내는 것 (그리는 모양)**
 
@@ -156,11 +166,17 @@ TeamPage(데이터 5가지를 불러옴, 할 일 목록을 만듦) ──props�
 **순서**
 
 1. `useEffect`에서 앞의 5개(`getMe`부터 `getContributions`까지)를 `Promise.all`로 부릅니다. 의존 배열은 `[teamId]`입니다.
-2. 첫 `.then`에서 state에 넣은 뒤, 나(`me.id`)와 `memberId`가 같은 조원을 `members`에서 찾습니다.
-   - 내가 조장이고 기록 단계이면 `getInviteCode`를 부릅니다.
+2. 첫 `.then`이 받는 응답 5개(예: `meData`, `teamData`, `membersData`, ...)를 state에 넣습니다.
+3. 같은 `.then` 안에서 내 조 참여 기록을 찾습니다. state(`me`, `members`)가 아니라 **방금 받은 응답**으로 찾습니다. `setMe`를 불러도 state는 다음에 그릴 때 바뀌기 때문에, 이 자리에서 `me`는 아직 `null`입니다.
+   - `membersData`에서 `memberId`가 `meData.id`와 같은 조원을 찾습니다. 교수는 조원이 아니라서 찾지 못합니다(`undefined`).
+   - 내가 조장이고 `teamData.phase`가 기록 단계이면 `getInviteCode`를 부릅니다.
    - 내가 조원이고 평가 단계이면 `getMyEvaluationStatus`를 부릅니다.
-   - 해당하지 않으면 부르지 않고 `null`을 씁니다. 두 결과를 `Promise.all`로 돌려주고, 다음 `.then`에서 state에 넣습니다.
-3. 할 일 목록은 state로 두지 않습니다. 그릴 때 `buildTodos(team, members, contributions, myTeamMember, inviteCode, evaluationStatus)`로 만듭니다. 이 함수는 데모 원본을 읽고 옮기고, 줄마다 내 말로 주석을 답니다.
+   - 해당하지 않으면 부르지 않고 `null`을 씁니다. 두 결과를 `Promise.all`로 돌려줍니다.
+4. 다음 `.then`에서 두 결과를 state에 넣습니다.
+   - `inviteCode` state에는 응답 객체가 아니라 그 안의 글자(`inviteData.inviteCode`)를 넣습니다. 부르지 않았으면 `null` 그대로 둡니다. `buildTodos`는 `inviteCode === null`이면 "초대 링크 발급하기"를 할 일에 넣기 때문입니다.
+   - `evaluationStatus` state에는 응답 객체(또는 `null`)를 그대로 넣습니다.
+5. 그릴 때 내 조 참여 기록(`myTeamMember`)을 `members`와 `me`로 다시 찾습니다. 이 값은 계산할 수 있어서 state로 두지 않습니다.
+6. 할 일 목록도 state로 두지 않습니다. 그릴 때 `buildTodos(team, members, contributions, myTeamMember, inviteCode, evaluationStatus)`로 만듭니다. 이 함수는 데모 원본을 읽고 옮기고, 줄마다 내 말로 주석을 답니다.
 
 **이미 있는 재료**: `ASSIGNMENT_PHASE_LABELS`(`src/constants/assignmentPhases.js`), `PHASE_PILLS`, `initialOf`, `roleColorClass`(`src/format.js`), `PageLoading`, `PageError`, `TopBar`
 
@@ -168,7 +184,11 @@ TeamPage(데이터 5가지를 불러옴, 할 일 목록을 만듦) ──props�
 
 - `TopBar`의 `crumbs`: `[과제 제목, 조 이름, '홈']`
 - `div.page-head`
-  - 왼쪽: `h1` 조 이름. 그 아래 `div.row`에 단계 꼬리표(`span.pill` + 색), 내 역할(`span.role` + 색, 안에 `span.dot`, "내 역할 {역할}" 또는 "내 역할 없음"), 조장이면 `span.pill.blue` "조장"
+  - 왼쪽 `div`: `h1` 조 이름. 그 아래 `div.row`에 아래 세 가지
+    - 단계 꼬리표(`span.pill` + 색). 누구에게나 보입니다.
+    - 내가 조원이면: 내 역할(`span.role` + 색, 안에 `span.dot`, "내 역할 {역할}" 또는 "내 역할 없음")
+    - 내가 조장이면: `span.pill.blue` "조장"
+    - 교수는 `myTeamMember`가 `undefined`입니다. 조건 없이 `myTeamMember.roleName`을 읽으면 오류가 납니다.
   - 오른쪽: `div.stack` 안에 조원마다 `span.av`(이름 뒤 두 글자, `title`에 전체 이름)
 - 내가 조원이고 역할이 없고 기록 단계이면: `div.vis` "조장이 역할을 정하면 파일을 올릴 수 있습니다. 그전에도 조의 기록은 볼 수 있습니다."
 - 내가 조원이면: `<TeamTodoList todos={...} />`. 교수는 조원이 아니라서 그리지 않습니다.

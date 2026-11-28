@@ -12,7 +12,7 @@
 
 - 화면 지도: https://pyrite9.github.io/footprint-study/map/
 - 화면 지도에서 내 이름을 누르면 내 할 일만 보입니다.
-- 파일마다 무엇을 받아서 무엇을 내보내는지는 [입출력 카드](docs/cards/README.md)에 있습니다.
+- 1~2주차에 만들 파일마다 무엇을 받아서 무엇을 내보내는지는 [입출력 카드](docs/cards/README.md)에 있습니다.
 
 ## 폴더
 

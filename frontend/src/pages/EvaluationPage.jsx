@@ -1,6 +1,6 @@
 import TopBar from '../components/TopBar'
 
-// 동료평가를 입력하는 화면입니다. 아직 껍데기입니다. 담당 조원이 3주차부터 만듭니다.
+// 동료평가를 입력하는 화면입니다. 아직 껍데기입니다. 담당 조원이 1주차부터 만듭니다.
 function EvaluationPage() {
     return (
         <>
