@@ -2,7 +2,7 @@
 
 Node.js 24, React 19, Vite 8. 데모(`footprint-demo`)의 화면 설정과 공통 부품을 옮겨서 시작함. 화면(pages)은 껍데기이고 담당 조원이 주차 로드맵대로 채움.
 
-개발하지 않고 데모만 할 때는 `docs/getting-started.md`의 "한 번에 실행"을 쓸 것. 그때 화면은 개발 서버가 아니라 nginx 컨테이너(`Dockerfile`, `nginx.conf`)가 내려줌.
+`Dockerfile`과 `nginx.conf`는 화면을 컨테이너로 내려줄 때 쓰는 파일임. 개발할 때는 쓰지 않음.
 
 ## 처음 한 번
 
