@@ -1,0 +1,46 @@
+# 학습 저장소(footprint-study), 데모(footprint-demo)의 infra와 폴더 이름이 같아서, 이름을 정하지 않으면 컨테이너와 volume이 섞인다.
+name: footprint
+
+# ${이름:-기본값}: infra/.env에 값이 있으면 그 값을, 없으면 기본값(.env.example과 같은 값)을 쓴다.
+# 그래서 새로 clone 한 폴더에서 .env를 만들지 않아도 켜진다.
+services:
+  postgres:
+    image: postgres:17
+    container_name: footprint-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-footprint}
+      POSTGRES_USER: ${POSTGRES_USER:-footprint}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    # 127.0.0.1: 이 컴퓨터에서만 접속됩니다. 기본 비밀번호가 저장소에 있으므로 같은 와이파이의 다른 컴퓨터에는 열지 않습니다.
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-footprint} -d ${POSTGRES_DB:-footprint}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    container_name: footprint-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-footprint}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-change-me-please}
+    # postgres와 같은 이유로 이 컴퓨터에서만 접속되게 합니다.
+    ports:
+      - "127.0.0.1:${MINIO_API_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+    # MinIO가 준비되었는지 확인하는 방법이다. CI는 docker compose up --wait로 이 확인이 통과할 때까지 기다린다.
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:
+  minio-data:
