@@ -89,6 +89,7 @@ cd ..\backend
 
 ## 규약과 검사
 
+- 처음 받기부터 PR까지: [docs/git-guide.md](docs/git-guide.md). 처음 시작하는 조원은 이 문서부터 읽습니다.
 - 규약: [docs/conventions.md](docs/conventions.md)
 - API 주소와 응답 모양: [docs/api-draft.md](docs/api-draft.md)
 - PR을 올리기 전에 저장소 맨 위 폴더에서 아래 명령을 실행합니다. "규약 검사를 통과했습니다."가 나오면 PR을 올립니다.
