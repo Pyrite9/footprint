@@ -1,0 +1,16 @@
+# 편집기의 들여쓰기와 줄 끝을 맞춥니다. 데모(footprint-demo)의 모양과 같습니다.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+
+# JSON과 YAML은 데모에서 2칸을 씁니다.
+[*.{json,yml,yaml}]
+indent_size = 2
+
+[*.bat]
+end_of_line = crlf

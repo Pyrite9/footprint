@@ -1,0 +1,14 @@
+# 줄 끝을 LF로 맞춥니다. 조원 PC가 Windows와 macOS로 섞여 있어서, 줄 끝 차이 때문에 바뀌지 않은 줄이 diff에 나오지 않게 하려는 것입니다.
+* text=auto eol=lf
+
+# Windows 배치 파일은 CRLF로 둡니다. cmd.exe는 LF 줄 끝에서 label과 goto를 잘못 읽는 일이 있습니다.
+*.bat text eol=crlf
+
+# 그림과 jar는 글자 파일이 아니라서 줄 끝을 바꾸지 않습니다.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.jar binary
