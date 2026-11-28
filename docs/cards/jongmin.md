@@ -82,6 +82,9 @@ branch 예: `jongmin/w1-list`. API 1개: `GET /assignments`
 
 먼저 `POST /auth/login`으로 token을 받고, `Authorization` header에 `Bearer {token}`을 넣습니다.
 
+- 만들기 전에 부르면 404 "없는 주소입니다"가 옵니다. 고장이 아닙니다. 아직 그 주소를 받는 Controller가 없다는 뜻입니다.
+- 코드를 고친 뒤에는 서버를 끄고(`Ctrl+C`) `bootRun`으로 다시 켭니다. 다시 켜지 않으면 고치기 전의 코드가 돕니다.
+
 | token | 와야 하는 것 |
 |---|---|
 | professor | 과제 2개. `id` 2가 먼저, `id` 1이 다음 |
