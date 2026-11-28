@@ -50,6 +50,7 @@ Set-Content -Path .env.local -Value "VITE_API_URL=http://localhost:3001" -Encodi
 npm run dev
 ```
 
+- `npm install`이 끝날 때 `npm audit fix`를 실행하라는 경고가 나와도 실행하지 않습니다. `package-lock.json`이 바뀌어 검사에 걸립니다.
 - macOS는 첫 줄 대신 `echo "VITE_API_URL=http://localhost:3001" > .env.local`을 실행합니다.
 - 브라우저에서 http://localhost:5173 을 엽니다.
 - 가짜 API를 쓰면 `frontend/db.json` 파일이 바뀝니다. PR을 올리기 전에 `git restore frontend/db.json`으로 되돌립니다.

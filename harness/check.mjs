@@ -58,9 +58,12 @@ function checkOwnership() {
   if (diff === null) { console.log(`(알림) ${base} 와 비교할 수 없어서 C2 검사를 건너뜁니다. git fetch origin 을 먼저 실행하세요.`); return }
   for (const file of diff.split('\n').filter(Boolean)) {
     if (ownerCanTouch(key, file)) continue
-    const who = Object.entries(owners).filter(([k, o]) => o.side !== 'all' && ownerCanTouch(k, file)).map(([, o]) => o.name)[0] || '팀 조장'
-    const hint = file === 'frontend/db.json' ? '가짜 API를 쓰는 동안 바뀐 파일입니다. git restore frontend/db.json 으로 되돌립니다.'
-      : `이 파일의 담당은 ${who}입니다. 고쳐야 하면 단체방에 말합니다. 실수로 바꿨으면 git restore --source=${base} -- ${file} 로 되돌립니다.`
+    const who = Object.entries(owners).filter(([k, o]) => o.side !== 'all' && ownerCanTouch(k, file)).map(([, o]) => o.name)[0]
+    const isNew = git(`cat-file -e ${base}:${file}`) === null
+    const undo = `git restore --source=${base} -- ${file} → git add ${file} → git commit -m "fix: restore ${file}" 순서로 실행합니다.`
+    const hint = file === 'frontend/db.json' ? `가짜 API를 쓰는 동안 바뀐 파일이 commit 되었습니다. docs/git-guide.md의 4-5대로 ${undo}`
+      : isNew && !who ? `main에 없는 새 파일인데, 내 담당 목록(harness/owners.json)에 없는 자리입니다. 만들 자리를 내 카드에서 다시 봅니다. 이 파일을 지우려면 docs/git-guide.md의 4-4대로 ${undo}`
+      : `${who ? `이 파일의 담당은 ${who}입니다.` : '팀 조장만 고치는 파일입니다.'} 고쳐야 하면 단체방에 말합니다. 실수로 바꿨으면 docs/git-guide.md의 4-4대로 ${undo}`
     fail('C2', file, 0, `${owners[key].name}의 파일이 아닌데 바뀌었습니다.`, hint)
   }
 }

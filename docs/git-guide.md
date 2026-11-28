@@ -95,6 +95,7 @@ cd footprint
 
 - 확인: http://localhost:5173 에서 시작 계정으로 로그인하면 "내 과제" 제목이 보입니다.
 - 지금 화면은 껍데기입니다. 제목만 있는 것이 정상입니다.
+- `npm install`이 끝날 때 `vulnerabilities`와 `npm audit fix`가 적힌 경고가 나와도 그대로 둡니다. `npm audit fix`는 실행하지 않습니다. 실행하면 팀 조장의 파일(`package-lock.json`)이 바뀌어 검사(C2)에 걸립니다.
 
 ## 2. 매주 작업 순서
 
@@ -119,8 +120,8 @@ branch 이름은 `내 이름/w주차-할일`입니다. 앞부분은 아래 표�
 |---|---|---|
 | 윤장현 | `yoon` | `yoon/w1-home` |
 | 김효민 | `hyomin` | `hyomin/w1-join` |
-| 양원야 | `yangwenya` | `yangwenya/w1-evaluation-notice` |
-| 이종민 | `jongmin` | `jongmin/w1-assignment-list` |
+| 양원야 | `yangwenya` | `yangwenya/w1-targets` |
+| 이종민 | `jongmin` | `jongmin/w1-list` |
 | 장호진 | `hojinjang` | `hojinjang/w1-team` |
 
 ```powershell
@@ -163,6 +164,7 @@ git commit -m "feat: show assignment list on home page"
 ```
 
 - `git add .`이나 `git add -A`는 쓰지 않습니다. 바뀐 파일이 모두 담겨서 `db.json` 같은 파일이 함께 올라갑니다.
+- Windows에서 `CRLF will be replaced by LF`가 적힌 warning이 나와도 정상입니다. 줄 끝 문자를 맞춘다는 알림입니다. 그대로 다음 줄을 실행합니다.
 - commit 메시지는 `feat: 한 일` 또는 `fix: 고친 일` 모양으로 씁니다. 한국어로 써도 됩니다.
 - 확인: `git status`를 다시 실행하면 `nothing to commit, working tree clean`이 나옵니다. 다른 파일이 남아 있으면 그 파일이 내 파일인지 다시 봅니다.
 
@@ -192,6 +194,7 @@ node harness/check.mjs
 ```
 
 - 확인: `규약 검사를 통과했습니다.`가 나옵니다.
+- 검사는 commit 한 내용만 봅니다. commit 하지 않은 파일은 남의 파일이라도 걸리지 않습니다. 그래서 검사 전에 `git status`가 `nothing to commit, working tree clean`인지 먼저 봅니다. 아니면 4단계부터 다시 합니다.
 - 걸리면 규칙 번호, 파일, 줄 번호, 고치는 방법이 나옵니다. 고친 뒤 4단계(commit)와 5단계(push)를 하고 다시 검사합니다.
 - 규칙의 뜻은 `docs/conventions.md`에 같은 번호로 있습니다.
 
