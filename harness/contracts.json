@@ -8,6 +8,29 @@
     "currentAssignmentId",
     "isProfessor"
   ],
+  "BoardCard": [
+    "teamId",
+    "card"
+  ],
+  "BoardColumn": [
+    "teamId",
+    "columnKey",
+    "title",
+    "cards"
+  ],
+  "CommentThread": [
+    "comments",
+    "canWrite",
+    "note",
+    "draft",
+    "onDraftChange",
+    "mentionCandidates",
+    "mentionIds",
+    "onMentionIdsChange",
+    "onSubmit",
+    "submitting",
+    "lastAddedId"
+  ],
   "ConfirmBox": [
     "title",
     "body",
@@ -101,6 +124,7 @@
   "DetailPanel": [
     "title",
     "onClose",
+    "wide",
     "children"
   ],
   "EvaluationNotice": [],
@@ -137,7 +161,8 @@
     "evidence",
     "teamDeliverables",
     "onSelectDeliverable",
-    "onSelectContribution"
+    "onSelectContribution",
+    "onSelectReportPart"
   ],
   "EvidenceSidePanel": [
     "targetName",
@@ -146,13 +171,16 @@
     "teamDeliverables",
     "selectedRecord",
     "recordConfirmations",
+    "partVersions",
+    "viewedVersionId",
     "currentMemberId",
     "isMember",
     "onClose",
     "onSelectRecord",
     "onBack",
     "onDownload",
-    "downloading"
+    "downloading",
+    "onViewVersion"
   ],
   "GoogleLoginButton": [
     "onCredential",
@@ -224,6 +252,68 @@
   "RecordRow": [
     "teamId",
     "record"
+  ],
+  "ReportCompiled": [
+    "text",
+    "missingParts",
+    "loading",
+    "error",
+    "onDownload",
+    "onClose",
+    "canPolish",
+    "polishing",
+    "polishError",
+    "onPolish",
+    "hasPolished",
+    "viewingPolished",
+    "onViewChange",
+    "aiModel"
+  ],
+  "ReportCreateForm": [
+    "title",
+    "onTitleChange",
+    "onSubmit",
+    "creating"
+  ],
+  "ReportList": [
+    "reports",
+    "selectedId",
+    "onSelect"
+  ],
+  "ReportPartCreateForm": [
+    "title",
+    "assigneeId",
+    "members",
+    "onTitleChange",
+    "onAssigneeChange",
+    "onSubmit",
+    "creating"
+  ],
+  "ReportPartDetail": [
+    "part",
+    "isRecordingLeader",
+    "onCancel",
+    "busy"
+  ],
+  "ReportPartList": [
+    "parts",
+    "selectedId",
+    "onSelect",
+    "canReorder",
+    "onMove",
+    "moving",
+    "lastMove"
+  ],
+  "ReportPartVersionList": [
+    "versions",
+    "viewedVersion",
+    "onView"
+  ],
+  "ReportPartWriteForm": [
+    "content",
+    "onContentChange",
+    "onSubmit",
+    "saving"
   ],
   "RequireLogin": [],
   "RoleAssignForm": [
