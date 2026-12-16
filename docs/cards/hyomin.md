@@ -416,7 +416,7 @@ props는 아래 12개를 모두 적습니다. 검사(F4)가 이름 12개를 모�
 | `onCancelConfirmation` | "확인 취소"를 누르면 부르는 함수 | 8주차 | 8주차 |
 | `confirmationBusy` | 완료확인이나 확인 취소를 보내는 중이면 `true` | 8주차 | 8주차 |
 
-이 4개를 받기만 하고 쓰지 않으면 `npm run lint`가 "is defined but never used"를 알립니다. 4주차 PR에서 이것을 어떻게 할지는 팀 조장이 정해서 단체방에 알립니다.
+이 4개는 받기만 하고 4주차에는 쓰지 않아도 됩니다. `npm run lint`는 함수가 받는 값을 쓰지 않아도 알리지 않습니다. 함수 안에서 만든 변수를 쓰지 않으면 지금처럼 알립니다.
 
 **이미 있는 재료**: `formatDateTime`, `formatFileSize`, `roleColorClass`, `sequenceOf`(`src/format.js`), `Icon`(이름 `download`)
 

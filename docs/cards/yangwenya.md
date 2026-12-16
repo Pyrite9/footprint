@@ -731,7 +731,7 @@ GET /teams/{teamId}/members/{teamMemberId}/evidence ┴─▶ EvaluationPage(evi
 
 **받는 것 (props)**: props는 `harness/contracts.json`의 16개를 모두 적습니다. 검사(F4)가 이름 16개를 모두 봅니다. 이번 주에는 아래 6개만 씁니다. 나머지 10개는 8주차 부분의 표에 있고, 8주차에 씁니다. 7주차의 page는 나머지 10개를 넘기지 않습니다.
 
-나머지 10개를 받기만 하고 쓰지 않으면 `npm run lint`가 "is defined but never used"를 알립니다. 7주차 PR에서 이것을 어떻게 할지는 팀 조장이 정해서 단체방에 알립니다.
+나머지 10개는 받기만 하고 7주차에는 쓰지 않아도 됩니다. `npm run lint`는 함수가 받는 값을 쓰지 않아도 알리지 않습니다. 함수 안에서 만든 변수를 쓰지 않으면 지금처럼 알립니다.
 
 | 이름 | 값의 모양 | 예 | 누가 넘기나 |
 |---|---|---|---|
