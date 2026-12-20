@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { getMe } from '../api/me' 
+import { getMe } from "../api/auth"
 import { getAssignments } from '../api/assignments'
 import TopBar from '../components/TopBar'
 import Icon from '../components/Icon'
