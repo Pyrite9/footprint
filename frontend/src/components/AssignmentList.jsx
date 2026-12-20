@@ -2,6 +2,8 @@ import { Link } from 'react-router'
 import { ASSIGNMENT_PHASE_LABELS } from '../constants/assignmentPhases'
 import { PHASE_PILLS } from '../format'
 
+
+// 과제 목록을 받아서 화면에 출력해줌. 이때 과제목록이 없는경우 역할별로 안내문구를 보여준다.
 function AssignmentList({ assignments = [], isProfessor }) {
   if (!assignments || assignments.length === 0) {
     return (
