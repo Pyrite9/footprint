@@ -24,12 +24,10 @@ function AssignmentDetailPage() {   // 과제상세페이지를 그리는 컴포
     useEffect(() => { 	    // 과제들 중 내가 처음 누른 과제 상세화면이 그려질때와 다른 과제 번호를 눌러서 화면이 바뀔때 해야할 기능들을 묶어주기위해서 사용한다.
         let active = true
 
-        setLoading(true)        // 로딩중인 것을 표시하는 상태를 켠다
-        setError(null)          // 새 요청전에 남아있을수 있는 에러 메시지를 null로 만들어준다
-
         Promise.all([getMe(), getAssignment(assignmentId)])
             .then(([meData, assignmentData]) => {
                 if (!active) return
+                setError(null)
                 setMe(meData)
                 setAssignment(assignmentData)
             })
