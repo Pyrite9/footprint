@@ -8,7 +8,7 @@ import PageLoading from '../components/PageLoading'
 import PageError from '../components/PageError'
 import AssignmentList from '../components/AssignmentList'
 
-// 내 과제 화면입니다. 아직 껍데기입니다. 담당 조원이 1주차에 만듭니다.
+// 로그인한 사용자 정보와 과제 목록을 불러와서 보여주는 컴포넌트입니다.
 function HomePage() {
     const [me, setMe] = useState(null)
     const [assignments, setAssignments] = useState([])
