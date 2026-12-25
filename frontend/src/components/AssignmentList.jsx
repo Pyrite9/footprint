@@ -1,0 +1,43 @@
+import { Link } from 'react-router'
+import { ASSIGNMENT_PHASE_LABELS } from '../constants/assignmentPhases'
+import { PHASE_PILLS } from '../format'
+
+// 과제 목록을 받아서 화면에 출력해줌. 이때 과제목록이 없는경우 역할별로 안내문구를 보여준다.
+function AssignmentList({ assignments, isProfessor }) {
+  if (assignments.length === 0) {
+    return (
+      <section className="card empty">
+        <b>아직 볼 수 있는 과제가 없습니다</b>
+        <p className="sub">
+          {isProfessor
+            ? '새 과제를 만들면 여기에 나옵니다.'
+            : '조장이 보낸 초대 링크를 열면 그 조에 합류합니다.'}
+        </p>
+      </section>
+    )
+  }
+
+  return (
+    <div className="grid3">
+      {assignments.map((assignment) => (
+        <Link
+          key={assignment.id}
+          to={`/assignments/${assignment.id}`}
+          className="acard"
+        >
+          <span className="row between">
+            <b>{assignment.title}</b>
+            <span className={`pill ${PHASE_PILLS[assignment.phase]}`}>
+              {ASSIGNMENT_PHASE_LABELS[assignment.phase]}
+            </span>
+          </span>
+          <span className="sub">
+            {assignment.startDate} ~ {assignment.endDate}
+          </span>
+        </Link>
+      ))}
+    </div>
+  )
+}
+
+export default AssignmentList
