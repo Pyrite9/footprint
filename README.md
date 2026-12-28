@@ -100,3 +100,5 @@ cd ..\backend
 git fetch origin
 node harness/check.mjs
 ```
+
+- 화면을 만든 조원은 `npm run lint --prefix frontend`도 실행합니다. `error`가 적힌 줄이 없으면 통과입니다.

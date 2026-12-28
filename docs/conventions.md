@@ -20,6 +20,14 @@ node harness/check.mjs
 - 걸리면 규칙 번호, 파일, 줄 번호, 고치는 방법이 나옵니다. 고친 뒤에 다시 실행합니다.
 - PR을 올리면 GitHub가 같은 검사를 한 번 더 돌립니다. 통과해야 합칠 수 있습니다.
 
+화면을 만든 조원은 아래 명령도 실행합니다. 만들고 쓰지 않은 변수처럼 규약 검사가 보지 않는 실수를 찾습니다.
+
+```
+npm run lint --prefix frontend
+```
+
+- `error`가 적힌 줄이 없으면 통과입니다. GitHub도 이 검사를 돌립니다.
+
 ## 1. 공통 규칙
 
 | 번호 | 규칙 | 이유 |
@@ -104,7 +112,7 @@ node harness/check.mjs
 2. `git switch -c 내이름/w주차-할일`로 branch를 만듭니다.
 3. 내 파일을 만듭니다. 화면은 데모 화면과 비교하고, 서버는 Postman으로 확인합니다.
 4. `git restore frontend/db.json`으로 가짜 데이터를 되돌립니다.
-5. `node harness/check.mjs`를 실행합니다. 통과할 때까지 고칩니다.
+5. `node harness/check.mjs`를 실행합니다. 화면을 만들었으면 `npm run lint --prefix frontend`도 실행합니다. 통과할 때까지 고칩니다.
 6. commit 하고 push 한 뒤 PR을 올립니다. PR 양식의 칸을 채웁니다.
 7. 팀 조장이 PR을 검수합니다. 고칠 점을 받으면 같은 branch에 고쳐서 다시 push 합니다.
 

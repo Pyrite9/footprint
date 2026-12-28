@@ -209,7 +209,7 @@ TeamPage(데이터 5가지를 불러옴, 할 일 목록을 만듦) ──props�
 branch 예: `hyomin/w3-deliverables`. 만들 파일 3개입니다. 오른쪽 상세는 4주차에 만듭니다.
 
 ```
-DeliverablesPage(데이터 4가지를 불러옴, 탭과 고른 줄을 state로 가짐) ──props──▶ DeliverableList(역할별로 그리기만 함)
+DeliverablesPage(데이터 3가지를 불러옴, 탭과 고른 줄을 state로 가짐) ──props──▶ DeliverableList(역할별로 그리기만 함)
                                                               └──props──▶ DeliverableTimeList(최신순으로 그리기만 함)
 ```
 
@@ -301,16 +301,17 @@ DeliverablesPage(데이터 4가지를 불러옴, 탭과 고른 줄을 state로 �
 
 | 부를 함수 | 있는 곳 | 돌려받는 값 |
 |---|---|---|
-| `getMe()` | `src/api/auth.js` | `{ id, email, name, memberType, privacyConsentedAt }` |
 | `getTeam(teamId)` | `src/api/teams.js` | `{ id, name, assignmentId, assignmentTitle, phase, startDate, endDate }` |
 | `getTeamMembers(teamId)` | `src/api/teams.js` | `[{ id, memberId, name, roleName, leader }]` |
 | `getDeliverables(teamId)` | `src/api/deliverables.js` | 산출물 배열(최신순). 삭제된 산출물도 빠지지 않습니다. |
+
+데모는 `getMe()`도 부릅니다. 내 정보는 4주차에 처음 씁니다. 그래서 3주차에는 넣지 않습니다. 변수를 만들고 쓰지 않으면 `npm run lint`에 걸립니다.
 
 **state**
 
 | 이름 | 처음 값 | 뜻 |
 |---|---|---|
-| `me`, `team` | `null` | 내 정보, 조 정보 |
+| `team` | `null` | 조 정보 |
 | `members`, `deliverables` | `[]` | 조원 목록, 산출물 목록 |
 | `loading` | `true` | 불러오는 중 |
 | `error` | `null` | 불러오기 실패 메시지 |
@@ -321,8 +322,8 @@ DeliverablesPage(데이터 4가지를 불러옴, 탭과 고른 줄을 state로 �
 
 **순서**
 
-1. `useEffect`에서 4개를 `Promise.all`로 부릅니다. 의존 배열은 `[teamId]`입니다.
-2. `.then`에서 응답 4개를 state에 넣습니다. `.catch`는 `error`에, `.finally`는 `loading`을 `false`로 바꿉니다.
+1. `useEffect`에서 3개를 `Promise.all`로 부릅니다. 의존 배열은 `[teamId]`입니다.
+2. `.then`에서 응답 3개를 state에 넣습니다. `.catch`는 `error`에, `.finally`는 `loading`을 `false`로 바꿉니다.
 3. 파일 이름을 누르면 `handleSelect(산출물 번호)`가 `selectedId`에 그 번호를 넣습니다. 4주차와 8주차에 이 함수에 할 일이 늘어납니다.
 4. `loading`이면 `PageLoading`, `error`가 있으면 `PageError`를 돌려줍니다.
 
@@ -453,6 +454,7 @@ props는 아래 12개를 모두 적습니다. 검사(F4)가 이름 12개를 모�
 
 | 부를 함수 | 있는 곳 | 돌려받는 값 |
 |---|---|---|
+| `getMe()` | `src/api/auth.js` | `{ id, email, name, memberType, privacyConsentedAt }` |
 | `uploadDeliverable(teamId, file)` | `src/api/deliverables.js` | 저장된 산출물 하나. 모양은 목록의 한 줄과 같습니다. |
 | `deleteDeliverable(deliverableId)` | `src/api/deliverables.js` | `deletedAt`이 채워진 산출물 하나 |
 | `downloadDeliverable(deliverableId)` | `src/api/deliverables.js` | 파일 본문(`Blob`) |
@@ -463,6 +465,7 @@ props는 아래 12개를 모두 적습니다. 검사(F4)가 이름 12개를 모�
 
 | 이름 | 처음 값 | 뜻 |
 |---|---|---|
+| `me` | `null` | 내 정보 |
 | `actionError` | `null` | 올리기, 삭제, 내려받기 실패 메시지. 실패해도 목록은 그대로 둡니다. |
 | `uploadOpen` | `false` | 오른쪽에 올리기 form을 열었으면 `true`. 상세와 올리기 form은 한 번에 하나만 열립니다. |
 | `selectedFile` | `null` | 고른 파일 |
@@ -493,17 +496,18 @@ props는 아래 12개를 모두 적습니다. 검사(F4)가 이름 12개를 모�
 
 **순서**
 
-1. `handleSelect(번호)`에 할 일을 더합니다: `actionError`를 지우고, `selectedId`를 넣고, `confirmingDelete`와 `uploadOpen`을 `false`로 돌립니다.
-2. `handleOpenUpload()`: `actionError`를 지우고, `selectedId`를 `null`로 두고, `uploadOpen`을 `true`로 바꿉니다.
-3. `handleCloseUpload()`: `uploadOpen`을 `false`로, `selectedFile`을 `null`로 돌립니다.
-4. `handleUpload()`: `uploadDeliverable(teamId, selectedFile)`을 부릅니다.
+1. 3주차에 만든 `Promise.all`에 `getMe()`를 더합니다. `.then`에서 받은 내 정보를 `me`에 넣습니다.
+2. `handleSelect(번호)`에 할 일을 더합니다: `actionError`를 지우고, `selectedId`를 넣고, `confirmingDelete`와 `uploadOpen`을 `false`로 돌립니다.
+3. `handleOpenUpload()`: `actionError`를 지우고, `selectedId`를 `null`로 두고, `uploadOpen`을 `true`로 바꿉니다.
+4. `handleCloseUpload()`: `uploadOpen`을 `false`로, `selectedFile`을 `null`로 돌립니다.
+5. `handleUpload()`: `uploadDeliverable(teamId, selectedFile)`을 부릅니다.
    - 성공: 받은 산출물을 목록 **맨 앞**에 더한 새 배열을 넣고, `handleCloseUpload()`를 부릅니다. 서버 목록이 최신순이므로 맨 앞이 맞습니다.
    - 실패: `actionError`에 메시지를 넣습니다. `.finally`에서 `uploading`을 `false`로 돌립니다.
-5. `handleDelete(산출물)`: `deleteDeliverable(산출물.id)`를 부릅니다.
+6. `handleDelete(산출물)`: `deleteDeliverable(산출물.id)`를 부릅니다.
    - 성공: 목록에서 그 줄만 받은 값으로 바꾼 새 배열을 넣습니다(`map`). 목록에서 빼지 않습니다. 확인 상자를 닫습니다.
    - 실패: `actionError`. `.finally`에서 `deleting`을 `false`로 돌립니다.
-6. `handleDownload(산출물)`: `downloadingId`에 번호를 넣고 `downloadDeliverable(산출물.id)`를 부릅니다. 받은 `Blob`을 `saveBlob(blob, 산출물.fileName)`으로 저장합니다. 서버의 `Content-Disposition` header는 읽지 않습니다. `.finally`에서 `downloadingId`를 `null`로 돌립니다.
-7. 데모는 올리기와 삭제 뒤에 목록을 다시 불러오지 않습니다. 서버가 돌려준 한 줄로 목록을 고칩니다. 이 카드도 데모를 따릅니다.
+7. `handleDownload(산출물)`: `downloadingId`에 번호를 넣고 `downloadDeliverable(산출물.id)`를 부릅니다. 받은 `Blob`을 `saveBlob(blob, 산출물.fileName)`으로 저장합니다. 서버의 `Content-Disposition` header는 읽지 않습니다. `.finally`에서 `downloadingId`를 `null`로 돌립니다.
+8. 데모는 올리기와 삭제 뒤에 목록을 다시 불러오지 않습니다. 서버가 돌려준 한 줄로 목록을 고칩니다. 이 카드도 데모를 따릅니다.
 
 **내보내는 것 (그리는 모양, 3주차에 더하는 것)**
 
@@ -662,7 +666,7 @@ ContributionsPage(데이터 4가지를 불러옴, 탭과 입력값을 state로 �
 
 | 부를 함수 | 있는 곳 | 돌려받는 값 |
 |---|---|---|
-| `getMe()`, `getTeam(teamId)`, `getTeamMembers(teamId)` | `src/api/auth.js`, `src/api/teams.js` | 3주차와 같음 |
+| `getMe()`, `getTeam(teamId)`, `getTeamMembers(teamId)` | `src/api/auth.js`, `src/api/teams.js` | 3~4주차와 같음 |
 | `getContributions(teamId)` | `src/api/contributions.js` | 기여 항목 배열(최근 등록한 것부터). 취소된 항목도 빠지지 않습니다. |
 | `createContribution(teamId, title, teamMemberId)` | `src/api/contributions.js` | 저장된 항목 하나. 모양은 목록의 한 줄과 같습니다. |
 

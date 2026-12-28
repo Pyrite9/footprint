@@ -6,6 +6,7 @@
 
 ## 확인한 것
 - [ ] `node harness/check.mjs`가 통과했습니다.
+- [ ] 화면: `npm run lint --prefix frontend`에 오류가 없습니다.
 - [ ] 화면: 화면 지도의 데모 화면과 같게 보입니다. 교수, 조장, 조원 계정으로 봤습니다.
 - [ ] 서버: Postman 응답이 `docs/api-draft.md`와 같습니다. 권한이 없는 token으로 403을 확인했습니다.
 - [ ] `frontend/db.json`을 되돌렸습니다.

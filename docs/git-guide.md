@@ -198,6 +198,16 @@ node harness/check.mjs
 - 걸리면 규칙 번호, 파일, 줄 번호, 고치는 방법이 나옵니다. 고친 뒤 4단계(commit)와 5단계(push)를 하고 다시 검사합니다.
 - 규칙의 뜻은 `docs/conventions.md`에 같은 번호로 있습니다.
 
+화면을 만든 조원은 아래 명령도 실행합니다. 서버를 만든 조원은 하지 않아도 됩니다.
+
+```powershell
+npm run lint --prefix frontend
+```
+
+- 확인: `> eslint .` 아래에 `error`가 적힌 줄이 없으면 통과입니다.
+- 걸리면 파일 이름, 줄 번호, 이유가 나옵니다. 예: `16:12  error  'me' is assigned a value but never used`는 16번 줄에서 `me`를 만들고 쓰지 않았다는 뜻입니다.
+- 이 검사에 걸리면 PR의 `frontend` 검사도 빨간 X가 됩니다. 고친 뒤 4단계(commit)와 5단계(push)를 합니다.
+
 ### 7단계. PR을 만듭니다
 
 1. https://github.com/Pyrite9/footprint 를 엽니다.
@@ -360,4 +370,5 @@ git commit -m "fix: restore db.json"
 | 처음 push | `git push -u origin 내이름/w주차-할일` |
 | 다음 push | `git push` |
 | 규약 검사 | `git fetch origin` → `node harness/check.mjs` |
+| 화면 코드 검사 | `npm run lint --prefix frontend` |
 | 합쳐진 뒤 정리 | `git switch main` → `git pull` → `git branch -d 내이름/w주차-할일` |
