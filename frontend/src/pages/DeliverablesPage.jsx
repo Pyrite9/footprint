@@ -9,7 +9,7 @@ import PageError from '../components/PageError'
 import PageLoading from '../components/PageLoading'
 import TopBar from '../components/TopBar'
 
-
+// 조의 산출물 화면입니다. 산출물 페이지에서 사용할 데이터와 화면 상태를 준비하는 역할을 합니다.
 function DeliverablesPage() {
     const { teamId } = useParams()
     const location = useLocation()
