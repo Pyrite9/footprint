@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useParams } from 'react-router'
-import { getMe } from '../api/auth'
 import { getDeliverables } from '../api/deliverables'
 import { getTeam, getTeamMembers } from '../api/teams'
 import DeliverableList from '../components/DeliverableList'
@@ -13,22 +12,21 @@ import TopBar from '../components/TopBar'
 function DeliverablesPage() {
     const { teamId } = useParams()
     const location = useLocation()
-    const [me, setMe] = useState(null)
     const [team, setTeam] = useState(null)
     const [members, setMembers] = useState([])
     const [deliverables, setDeliverables] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
-    // 목록 보기 방식입니다. 'role'은 역할별, 'time'은 시간순입니다.
+    // 산출물 목록을 어떤 방식으로 보여줄지 관리합니다. role = 역할별 보기 time = 시간순 보기
     const [view, setView] = useState('role')
     // ?.: 값이 없으면 오류 없이 undefined 반환 ?? null : 왼쪽 값이 null 또는 undefined 이면 null 사용 (이전 화면에서 전달받은 selectedId가 있으면 사용하고, 없으면 null로 시작)
-    // 오른쪽 상세에 연 산출물의 번호입니다. 조 홈의 최근 산출물에서 왔으면 그 파일을 바로 엽니다.
+    // 조 홈의 최근 산출물 목록에서 산출물을 클릭하면 산출물 탭을 거치지 않고 파일을 바로 엽니다.
     const [selectedId, setSelectedId] = useState(location.state?.selectedId ?? null)
 
     useEffect(() => {
-        Promise.all([getMe(), getTeam(teamId), getTeamMembers(teamId), getDeliverables(teamId)]) // 4개의 API 요청을 동시에 실행하고 모두 완료될 때까지 기다립니다.
-            .then(([meData, teamData, membersData, deliverablesData]) => {  // 요청이 성공하면 데이터를 각각 State에 저장합니다.
-                setMe(meData)
+        Promise.all([getTeam(teamId), getTeamMembers(teamId), getDeliverables(teamId)]) // 3개의 API 요청을 동시에 실행하고 모두 완료될 때까지 기다립니다.
+            .then(([teamData, membersData, deliverablesData]) => {  // 요청이 성공하면 데이터를 각각 State에 저장합니다.
+
                 setTeam(teamData)
                 setMembers(membersData)
                 setDeliverables(deliverablesData)
