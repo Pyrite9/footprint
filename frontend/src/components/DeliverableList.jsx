@@ -1,10 +1,8 @@
 import { formatFileSize, formatShortDateTime, roleColorClass, roleNamesOf, sequenceOf } from '../format'
 
-// 조의 산출물 목록을 역할별로 묶어, 역할마다 최신순으로 그립니다. 줄의 파일 이름을 누르면 오른쪽 상세가 열립니다. 데이터와 동작은 page에서 props로 받습니다.
-// 순번: 같은 역할의 산출물에 올린 조원과 관계없이 올린 순서대로 1, 2, 3…을 붙입니다. 조회 수·다운로드 수는 없습니다.
-// uploadRoleName: 내가 올릴 수 있는 역할입니다. 그 묶음에만 올리기 버튼을 보여 줍니다. 올릴 수 없으면 null입니다.
+// 부모 컴포넌트인 DeliberablePage에서 필요한 데이터와 함수를 전달받습니다.
 function DeliverableList({ deliverables, members, uploadRoleName, selectedId, onSelect, onUpload }) {
-    const roleNames = roleNamesOf(members, deliverables)
+    const roleNames = roleNamesOf(members, deliverables) // 조원 목록과 산출물 목록을 이용해서 표시할 역할 이름을 가져옵니다.
 
     return (
         <div className="groups">
@@ -29,7 +27,7 @@ function DeliverableList({ deliverables, members, uploadRoleName, selectedId, on
                                 {rows.map((deliverable) => (
                                     <div key={deliverable.id} className={deliverable.id === selectedId ? 'tr body cols-group sel' : 'tr body cols-group'}>
                                         <span className="sub">{sequenceOf(deliverables, deliverable)}번째</span>   {/*산출물 순번 표시 */}
-                                        <button type="button" className="cell-btn" onClick={() => onSelect(deliverable.id)}>  {/* 파일명을 클릭하면 산출물 ID를 부모애게 전달 */}
+                                        <button type="button" className="cell-btn" onClick={() => onSelect(deliverable.id)}>  {/* 파일명을 클릭하면 산출물 ID를 부모에게 전달 */}
                                             <span className={deliverable.deletedAt === null ? undefined : 'struck'}>{deliverable.fileName}</span>
                                         </button>
                                         <span>{deliverable.uploaderName}</span>  {/* 파일을 올린 조원 이름 표시 */}

@@ -1,8 +1,8 @@
 import { formatFileSize, formatShortDateTime, roleColorClass, sequenceOf } from '../format'
 
-// 조의 산출물 전체를 최신순 한 표로 그립니다. 줄의 파일 이름을 누르면 오른쪽 상세가 열립니다. 데이터와 동작은 page에서 props로 받습니다.
+// 조의 산출물 목록을 최신순으로 보여줍니다. 데이터와 동작은 부모 컴포넌트인 DeliverablesPage에서 전달받습니다.
 function DeliverableTimeList({ deliverables, selectedId, onSelect }) {
-    // id가 클수록 나중에 올린 것입니다. sort는 원래 배열을 바꾸므로 복사한 배열을 정렬합니다.
+    // id가 클수록 나중에 올린 것입니다. 원본 배열을 복사하는 이유는 sort는 원본 배열 자체를 변경하기 때문입니다.
     const rows = [...deliverables].sort((a, b) => b.id - a.id)
 
     // 산출물 목록의 각 열에 어떤 정보가 들어가는지 제목을 표시합니다.
