@@ -2,19 +2,22 @@ package com.footprint.backend.controller;
 
 import com.footprint.backend.dto.InviteCodeResponse;
 import com.footprint.backend.dto.TeamJoinPreviewResponse;
+import com.footprint.backend.dto.TeamJoinRequest;
 import com.footprint.backend.dto.TeamMemberResponse;
 import com.footprint.backend.dto.TeamResponse;
 import com.footprint.backend.service.TeamService;
+import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-// 조 정보, 조원 목록, 초대 코드, 합류 미리보기 요청을 받아 Service를 호출하고, 결과를 응답 DTO로 바꿔 돌려줍니다.
+// 조 정보, 조원 목록, 초대 코드, 합류 미리보기, 합류 요청을 받아 Service를 호출하고, 결과를 응답 DTO로 바꿔 돌려줍니다.
 // 이 클래스의 모든 주소는 /teams로 시작합니다.
 @RestController
 @RequestMapping("/teams")
@@ -60,5 +63,12 @@ public class TeamController {
     @GetMapping("/join/{inviteCode}")
     public TeamJoinPreviewResponse findJoinPreview(@PathVariable String inviteCode, @AuthenticationPrincipal Long memberId) {
         return TeamJoinPreviewResponse.from(teamService.findJoinPreview(inviteCode, memberId));
+    }
+
+    // 초대 코드로 조에 합류합니다(POST /teams/join). 합류한 조의 정보를 돌려줍니다.
+    // @RequestBody는 요청 body의 JSON을 TeamJoinRequest에 담고, @Valid는 그 안의 @NotBlank를 검사하게 합니다.
+    @PostMapping("/join")
+    public TeamResponse join(@Valid @RequestBody TeamJoinRequest request, @AuthenticationPrincipal Long memberId) {
+        return TeamResponse.from(teamService.join(request.inviteCode(), memberId));
     }
 }

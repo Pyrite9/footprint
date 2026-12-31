@@ -9,6 +9,7 @@ import com.footprint.backend.exception.ForbiddenException;
 import com.footprint.backend.exception.NotFoundException;
 import com.footprint.backend.repository.TeamMemberRepository;
 import com.footprint.backend.repository.TeamRepository;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,7 +17,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-// 조와 조원을 조회하고, 초대 코드를 보여 주거나 발급하고, 합류 전 미리보기를 처리합니다.
+// 조와 조원을 조회하고, 초대 코드를 보여 주거나 발급하고, 합류 전 미리보기와 합류를 처리합니다.
 // 권한은 TeamAccessChecker가, 과제 단계는 AssignmentPhaseChecker가 확인합니다. 통과하지 못하면 예외를 던집니다.
 // 엔티티를 그대로 돌려주고, 응답 DTO로 바꾸는 일은 Controller가 합니다.
 @Service
@@ -76,11 +77,39 @@ public class TeamService {
 
     // 초대 코드로 조를 찾고, 합류할 수 있는 학생이면 그 조의 조장 기록을 돌려줍니다. 합류는 하지 않습니다.
     public TeamMember findJoinPreview(String inviteCode, Long memberId) {
-        Team team = teamRepository.findByInviteCode(inviteCode)
-                .orElseThrow(() -> new NotFoundException("초대 코드가 올바르지 않습니다"));
+        Team team = findTeamByInviteCode(inviteCode);
         checkJoinable(team, memberId);
         return teamMemberRepository.findByTeamIdAndLeaderTrue(team.getId())
                 .orElseThrow(() -> new NotFoundException("조장이 없습니다. teamId=" + team.getId()));
+    }
+
+    // 초대 코드로 조를 찾고, 로그인한 학생을 그 조의 조원으로 저장합니다. 합류한 조를 돌려줍니다.
+    // 이미 그 조의 조원이면 아무것도 바꾸지 않고 그 조를 돌려줍니다. 초대 링크를 두 번 눌러도 결과가 같습니다.
+    @Transactional
+    public Team join(String inviteCode, Long memberId) {
+        Team team = findTeamByInviteCode(inviteCode);
+        if (checkJoinable(team, memberId)) {
+            return team;
+        }
+
+        // 새 조원 기록을 만듭니다. 마지막 값 false는 조장이 아니라는 뜻입니다. 역할은 아직 비어 있습니다.
+        Member member = memberService.findById(memberId);
+        TeamMember teamMember = new TeamMember(team, member, false);
+
+        // 같은 학생의 요청 두 개가 거의 동시에 오면 둘 다 위의 검사를 통과할 수 있습니다. 이때 두 번째 저장은 DB의 unique 제약이 막습니다.
+        // saveAndFlush는 이 줄에서 바로 DB에 저장하므로, 그 오류를 여기서 잡아 409로 바꿀 수 있습니다.
+        try {
+            teamMemberRepository.saveAndFlush(teamMember);
+        } catch (DataIntegrityViolationException e) {
+            throw new DuplicateException("이미 이 과제의 조에 있습니다");
+        }
+        return team;
+    }
+
+    // 초대 코드로 조를 찾습니다. 없으면 404입니다. 미리보기와 합류가 함께 씁니다.
+    private Team findTeamByInviteCode(String inviteCode) {
+        return teamRepository.findByInviteCode(inviteCode)
+                .orElseThrow(() -> new NotFoundException("초대 코드가 올바르지 않습니다"));
     }
 
     // 조 번호로 조를 찾습니다. 없으면 404입니다. 여러 메서드가 함께 쓰려고 따로 뺐습니다.
